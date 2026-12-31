@@ -172,32 +172,50 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
 
   const roomsLabel =
     language === 'de' ? 'Zimmer' : language === 'fr' ? 'Chambres' : 'Rooms';
+  const offersLabel =
+    language === 'de' ? 'Angebote' : language === 'fr' ? 'Offres' : 'Offers';
   const mealPlansLabel =
     language === 'de' ? 'Verpflegung' : language === 'fr' ? 'Formules' : 'Meal Plans';
+  const galleryLabel =
+    language === 'de' ? 'Galerie' : language === 'fr' ? 'Galerie' : 'Gallery';
+  const contactLocationLabel =
+    language === 'de'
+      ? 'Kontakt & Anfahrt'
+      : language === 'fr'
+        ? 'Contact & accès'
+        : 'Contact & Location';
 
-  const navLinks = [
-    { id: 'home', label: t.drawerNav.home, href: '#opt4-hero', isCurrent: true },
-    {
-      id: 'accommodation',
-      label: simplifiedHomepage ? roomsLabel : t.drawerNav.accommodation,
-      href: simplifiedHomepage ? '/rooms' : '#opt4-highlights',
-      isCurrent: false,
-    },
-    ...(simplifiedHomepage && onOpenMealPlans
-      ? [{ id: 'meal-plans', label: mealPlansLabel, href: '/meal-plans', isCurrent: false }]
-      : []),
-    {
-      id: 'offers',
-      label: t.drawerNav.specialOffers,
-      href: simplifiedHomepage ? '/offers' : '#opt4-offers-scroll',
-      isCurrent: false,
-    },
-    { id: 'resort', label: t.drawerNav.resort, href: '#opt4-welcome', isCurrent: false },
-    { id: 'dining', label: t.drawerNav.diningBars, href: '#opt4-explore', isCurrent: false },
-    { id: 'zanzibar', label: t.drawerNav.aboutZanzibar, href: '#opt4-about-scroll', isCurrent: false },
-    { id: 'community', label: t.drawerNav.communityProject, href: '#opt4-contact-info-scroll', isCurrent: false },
-    { id: 'contact', label: t.drawerNav.contactUs, href: '/contact', isCurrent: false },
-  ];
+  const navLinks = simplifiedHomepage
+    ? [
+        { id: 'home', label: t.drawerNav.home, href: '#opt4-hero', isCurrent: true },
+        { id: 'accommodation', label: roomsLabel, href: '/option-2/rooms', isCurrent: false },
+        { id: 'offers', label: offersLabel, href: '/option-2/offers', isCurrent: false },
+        ...(onOpenMealPlans
+          ? [{ id: 'meal-plans', label: mealPlansLabel, href: '/option-2/meal-plans', isCurrent: false }]
+          : []),
+        { id: 'gallery', label: galleryLabel, href: '#opt4-gallery', isCurrent: false },
+        { id: 'contact', label: contactLocationLabel, href: '/option-2/contact', isCurrent: false },
+      ]
+    : [
+        { id: 'home', label: t.drawerNav.home, href: '#opt4-hero', isCurrent: true },
+        {
+          id: 'accommodation',
+          label: t.drawerNav.accommodation,
+          href: '#opt4-highlights',
+          isCurrent: false,
+        },
+        {
+          id: 'offers',
+          label: t.drawerNav.specialOffers,
+          href: '#opt4-offers-scroll',
+          isCurrent: false,
+        },
+        { id: 'resort', label: t.drawerNav.resort, href: '#opt4-welcome', isCurrent: false },
+        { id: 'dining', label: t.drawerNav.diningBars, href: '#opt4-explore', isCurrent: false },
+        { id: 'zanzibar', label: t.drawerNav.aboutZanzibar, href: '#opt4-about-scroll', isCurrent: false },
+        { id: 'community', label: t.drawerNav.communityProject, href: '#opt4-contact-info-scroll', isCurrent: false },
+        { id: 'contact', label: t.drawerNav.contactUs, href: '/contact', isCurrent: false },
+      ];
 
   return (
     <>
@@ -469,7 +487,7 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
             aria-label="Primary Navigation"
             className={`hidden lg:flex items-center justify-center px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase text-white/95 ${
               simplifiedHomepage
-                ? 'gap-3 xl:gap-4.5 tracking-[0.1em] xl:tracking-[0.13em]'
+                ? 'gap-5 xl:gap-7 tracking-[0.12em] xl:tracking-[0.15em]'
                 : 'gap-3.5 xl:gap-5 tracking-[0.11em] xl:tracking-[0.14em]'
             }`}
           >

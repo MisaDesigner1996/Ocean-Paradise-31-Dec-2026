@@ -45,12 +45,22 @@ export const Option4NavDrawer: React.FC<Option4NavDrawerProps> = ({
   const dn = t.drawerNav;
   const roomsLabel =
     language === 'de' ? 'Zimmer' : language === 'fr' ? 'Chambres' : 'Rooms';
+  const offersLabel =
+    language === 'de' ? 'Angebote' : language === 'fr' ? 'Offres' : 'Offers';
   const mealPlansLabel =
     language === 'de'
       ? 'Verpflegung'
       : language === 'fr'
         ? 'Formules de restauration'
         : 'Meal Plans';
+  const galleryLabel =
+    language === 'de' ? 'Galerie' : language === 'fr' ? 'Galerie' : 'Gallery';
+  const contactLocationLabel =
+    language === 'de'
+      ? 'Kontakt & Anfahrt'
+      : language === 'fr'
+        ? 'Contact & accès'
+        : 'Contact & Location';
 
   useEffect(() => {
     if (!open) return;
@@ -74,158 +84,223 @@ export const Option4NavDrawer: React.FC<Option4NavDrawerProps> = ({
     }
   };
 
+  const isOption2Menu = Boolean(onOpenOffers);
+
   const menuItems: Array<{
     id: string;
     label: string;
     href: string;
     isActive?: boolean;
     onClick: () => void;
-  }> = [
-    {
-      id: 'home',
-      label: dn.home,
-      href: '#opt4-hero',
-      isActive: currentPage === 'home',
-      onClick: () => {
-        if (currentPage === 'home') {
-          scrollOrNavigateHome('#opt4-hero');
-        } else {
-          onClose();
-          onNavigateHome();
-        }
-      },
-    },
-    {
-      id: 'rooms',
-      label: onOpenOffers ? roomsLabel : dn.accommodation,
-      href: onOpenOffers ? '/rooms' : '#opt4-highlights',
-      isActive: currentPage === 'rooms' || currentPage === 'accommodation',
-      onClick: () => {
-        if (currentPage === 'rooms' && onScrollTo) {
-          onClose();
-          onScrollTo('#rooms-list');
-        } else if (currentPage === 'accommodation' && onScrollTo) {
-          onClose();
-          onScrollTo('#room');
-        } else if (onOpenAccommodation) {
-          onClose();
-          onOpenAccommodation();
-        } else {
-          scrollOrNavigateHome('#opt4-highlights');
-        }
-      },
-    },
-    ...(onOpenMealPlans
-      ? [
-          {
-            id: 'meal-plans',
-            label: mealPlansLabel,
-            href: '/meal-plans',
-            isActive: currentPage === 'meal-plans',
-            onClick: () => {
+  }> = isOption2Menu
+    ? [
+        {
+          id: 'home',
+          label: dn.home,
+          href: '/option-2',
+          isActive: currentPage === 'home',
+          onClick: () => {
+            if (currentPage === 'home') {
+              scrollOrNavigateHome('#opt4-hero');
+            } else {
               onClose();
-              onOpenMealPlans();
-            },
+              onNavigateHome();
+            }
           },
-        ]
-      : []),
-    {
-      id: 'special-offers',
-      label: dn.specialOffers,
-      href: onOpenOffers ? '/offers' : '#opt4-offers-scroll',
-      isActive: currentPage === 'offers',
-      onClick: () => {
-        if (currentPage === 'offers' && onScrollTo) {
-          onClose();
-          onScrollTo('#offers-list');
-        } else if (onOpenOffers) {
-          onClose();
-          onOpenOffers();
-        } else {
-          scrollOrNavigateHome('#opt4-offers-scroll');
-        }
-      },
-    },
-    {
-      id: 'resort',
-      label: dn.resort,
-      href: '#opt4-welcome',
-      onClick: () => scrollOrNavigateHome('#opt4-welcome'),
-    },
-    {
-      id: 'services-directory',
-      label: dn.servicesDirectory,
-      href: '#opt4-contact-info-scroll',
-      onClick: () => scrollOrNavigateHome('#opt4-contact-info-scroll'),
-    },
-    {
-      id: 'dining-bars',
-      label: dn.diningBars,
-      href: '#opt4-explore',
-      onClick: () => scrollOrNavigateHome('#opt4-explore'),
-    },
-    {
-      id: 'conferences',
-      label: dn.conferences,
-      href: '#opt4-highlights',
-      onClick: () => scrollOrNavigateHome('#opt4-highlights'),
-    },
-    {
-      id: 'health-recreation',
-      label: dn.healthRecreation,
-      href: '#opt4-wellness',
-      onClick: () => scrollOrNavigateHome('#opt4-wellness'),
-    },
-    {
-      id: 'weddings-honeymoons',
-      label: dn.weddingsHoneymoons,
-      href: '#opt4-weddings',
-      onClick: () => scrollOrNavigateHome('#opt4-weddings'),
-    },
-    {
-      id: 'about-zanzibar',
-      label: dn.aboutZanzibar,
-      href: '#opt4-about-scroll',
-      onClick: () => scrollOrNavigateHome('#opt4-about-scroll'),
-    },
-    {
-      id: 'community-project',
-      label: dn.communityProject,
-      href: '#opt4-contact-info-scroll',
-      onClick: () => scrollOrNavigateHome('#opt4-contact-info-scroll'),
-    },
-    ...(onOpenFaq
-      ? [
-          {
-            id: 'faq',
-            label: 'FAQ',
-            href: '#faq',
-            isActive: currentPage === 'faq',
-            onClick: () => {
+        },
+        {
+          id: 'rooms',
+          label: roomsLabel,
+          href: '/option-2/rooms',
+          isActive: currentPage === 'rooms' || currentPage === 'accommodation',
+          onClick: () => {
+            if (currentPage === 'rooms' && onScrollTo) {
               onClose();
-              onOpenFaq();
-            },
+              onScrollTo('#rooms-list');
+            } else if (currentPage === 'accommodation' && onScrollTo) {
+              onClose();
+              onScrollTo('#room');
+            } else if (onOpenAccommodation) {
+              onClose();
+              onOpenAccommodation();
+            } else {
+              scrollOrNavigateHome('#opt4-highlights');
+            }
           },
-        ]
-      : []),
-    {
-      id: 'contact-us',
-      label: dn.contactUs,
-      href: '#contact-details',
-      isActive: currentPage === 'contact',
-      onClick: () => {
-        if (currentPage === 'contact' && onScrollTo) {
-          onClose();
-          onScrollTo('#contact-details');
-        } else if (onOpenContact) {
-          onClose();
-          onOpenContact();
-        } else {
-          scrollOrNavigateHome('#opt4-contact-info-scroll');
-        }
-      },
-    },
-  ];
+        },
+        {
+          id: 'special-offers',
+          label: offersLabel,
+          href: '/option-2/offers',
+          isActive: currentPage === 'offers',
+          onClick: () => {
+            if (currentPage === 'offers' && onScrollTo) {
+              onClose();
+              onScrollTo('#offers-list');
+            } else if (onOpenOffers) {
+              onClose();
+              onOpenOffers();
+            } else {
+              scrollOrNavigateHome('#opt4-offers-scroll');
+            }
+          },
+        },
+        ...(onOpenMealPlans
+          ? [
+              {
+                id: 'meal-plans',
+                label: mealPlansLabel,
+                href: '/option-2/meal-plans',
+                isActive: currentPage === 'meal-plans',
+                onClick: () => {
+                  onClose();
+                  onOpenMealPlans();
+                },
+              },
+            ]
+          : []),
+        {
+          id: 'gallery',
+          label: galleryLabel,
+          href: '#opt4-gallery',
+          onClick: () => scrollOrNavigateHome('#opt4-gallery'),
+        },
+        {
+          id: 'contact-us',
+          label: contactLocationLabel,
+          href: '/option-2/contact',
+          isActive: currentPage === 'contact',
+          onClick: () => {
+            if (currentPage === 'contact' && onScrollTo) {
+              onClose();
+              onScrollTo('#contact-details');
+            } else if (onOpenContact) {
+              onClose();
+              onOpenContact();
+            } else {
+              scrollOrNavigateHome('#opt4-contact-info-scroll');
+            }
+          },
+        },
+        ...(onOpenFaq
+          ? [
+              {
+                id: 'faq',
+                label: 'FAQ',
+                href: '/option-2/faq',
+                isActive: currentPage === 'faq',
+                onClick: () => {
+                  onClose();
+                  onOpenFaq();
+                },
+              },
+            ]
+          : []),
+      ]
+    : [
+        {
+          id: 'home',
+          label: dn.home,
+          href: '#opt4-hero',
+          isActive: currentPage === 'home',
+          onClick: () => {
+            if (currentPage === 'home') {
+              scrollOrNavigateHome('#opt4-hero');
+            } else {
+              onClose();
+              onNavigateHome();
+            }
+          },
+        },
+        {
+          id: 'rooms',
+          label: dn.accommodation,
+          href: '#opt4-highlights',
+          isActive: currentPage === 'rooms' || currentPage === 'accommodation',
+          onClick: () => {
+            if (currentPage === 'accommodation' && onScrollTo) {
+              onClose();
+              onScrollTo('#room');
+            } else if (onOpenAccommodation) {
+              onClose();
+              onOpenAccommodation();
+            } else {
+              scrollOrNavigateHome('#opt4-highlights');
+            }
+          },
+        },
+        {
+          id: 'special-offers',
+          label: dn.specialOffers,
+          href: '#opt4-offers-scroll',
+          onClick: () => scrollOrNavigateHome('#opt4-offers-scroll'),
+        },
+        {
+          id: 'resort',
+          label: dn.resort,
+          href: '#opt4-welcome',
+          onClick: () => scrollOrNavigateHome('#opt4-welcome'),
+        },
+        {
+          id: 'services-directory',
+          label: dn.servicesDirectory,
+          href: '#opt4-contact-info-scroll',
+          onClick: () => scrollOrNavigateHome('#opt4-contact-info-scroll'),
+        },
+        {
+          id: 'dining-bars',
+          label: dn.diningBars,
+          href: '#opt4-explore',
+          onClick: () => scrollOrNavigateHome('#opt4-explore'),
+        },
+        {
+          id: 'conferences',
+          label: dn.conferences,
+          href: '#opt4-highlights',
+          onClick: () => scrollOrNavigateHome('#opt4-highlights'),
+        },
+        {
+          id: 'health-recreation',
+          label: dn.healthRecreation,
+          href: '#opt4-wellness',
+          onClick: () => scrollOrNavigateHome('#opt4-wellness'),
+        },
+        {
+          id: 'weddings-honeymoons',
+          label: dn.weddingsHoneymoons,
+          href: '#opt4-weddings',
+          onClick: () => scrollOrNavigateHome('#opt4-weddings'),
+        },
+        {
+          id: 'about-zanzibar',
+          label: dn.aboutZanzibar,
+          href: '#opt4-about-scroll',
+          onClick: () => scrollOrNavigateHome('#opt4-about-scroll'),
+        },
+        {
+          id: 'community-project',
+          label: dn.communityProject,
+          href: '#opt4-contact-info-scroll',
+          onClick: () => scrollOrNavigateHome('#opt4-contact-info-scroll'),
+        },
+        {
+          id: 'contact-us',
+          label: dn.contactUs,
+          href: '#contact-details',
+          isActive: currentPage === 'contact',
+          onClick: () => {
+            if (currentPage === 'contact' && onScrollTo) {
+              onClose();
+              onScrollTo('#contact-details');
+            } else if (onOpenContact) {
+              onClose();
+              onOpenContact();
+            } else {
+              scrollOrNavigateHome('#opt4-contact-info-scroll');
+            }
+          },
+        },
+      ];
 
   return (
     <div

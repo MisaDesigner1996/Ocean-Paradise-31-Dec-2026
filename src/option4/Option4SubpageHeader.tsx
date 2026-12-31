@@ -43,8 +43,18 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
 
   const roomsLabel =
     language === 'de' ? 'Zimmer' : language === 'fr' ? 'Chambres' : 'Rooms';
+  const offersLabel =
+    language === 'de' ? 'Angebote' : language === 'fr' ? 'Offres' : 'Offers';
   const mealPlansLabel =
     language === 'de' ? 'Verpflegung' : language === 'fr' ? 'Formules' : 'Meal Plans';
+  const galleryLabel =
+    language === 'de' ? 'Galerie' : language === 'fr' ? 'Galerie' : 'Gallery';
+  const contactLocationLabel =
+    language === 'de'
+      ? 'Kontakt & Anfahrt'
+      : language === 'fr'
+        ? 'Contact & accès'
+        : 'Contact & Location';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 90);
@@ -54,17 +64,14 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
   }, []);
 
   const navLinks = [
-    { id: 'home', label: t.drawerNav.home, selector: '/' },
-    { id: 'rooms', label: roomsLabel, selector: '/rooms' },
+    { id: 'home', label: t.drawerNav.home, selector: '/option-2' },
+    { id: 'rooms', label: roomsLabel, selector: '/option-2/rooms' },
+    { id: 'offers', label: offersLabel, selector: '/option-2/offers' },
     ...(onOpenMealPlans
-      ? [{ id: 'meal-plans', label: mealPlansLabel, selector: '/meal-plans' }]
+      ? [{ id: 'meal-plans', label: mealPlansLabel, selector: '/option-2/meal-plans' }]
       : []),
-    { id: 'offers', label: t.drawerNav.specialOffers, selector: '/offers' },
-    { id: 'resort', label: t.drawerNav.resort, selector: '#opt4-welcome' },
-    { id: 'dining', label: t.drawerNav.diningBars, selector: '#opt4-explore' },
-    { id: 'zanzibar', label: t.drawerNav.aboutZanzibar, selector: '#opt4-about-scroll' },
-    { id: 'community', label: t.drawerNav.communityProject, selector: '#opt4-contact-info-scroll' },
-    { id: 'contact', label: t.drawerNav.contactUs, selector: '/contact' },
+    { id: 'gallery', label: galleryLabel, selector: '#opt4-gallery' },
+    { id: 'contact', label: contactLocationLabel, selector: '/option-2/contact' },
   ];
 
   const handleSearchNavigate = (item: { key: string; selector: string }) => {
@@ -248,7 +255,7 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
         {/* Centered Uppercase Nav Row (identical to Option 1) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center justify-center gap-3 xl:gap-4.5 px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.1em] xl:tracking-[0.13em] text-white/95"
+          className="hidden lg:flex items-center justify-center gap-5 xl:gap-7 px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.12em] xl:tracking-[0.15em] text-white/95"
         >
           {navLinks.map((link) => {
             const isCurrent =

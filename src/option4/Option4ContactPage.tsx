@@ -154,59 +154,97 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
 
   const roomsLabel =
     language === 'de' ? 'Zimmer' : language === 'fr' ? 'Chambres' : 'Rooms';
+  const offersLabel =
+    language === 'de' ? 'Angebote' : language === 'fr' ? 'Offres' : 'Offers';
   const mealPlansLabel =
     language === 'de' ? 'Verpflegung' : language === 'fr' ? 'Formules' : 'Meal Plans';
+  const galleryLabel =
+    language === 'de' ? 'Galerie' : language === 'fr' ? 'Galerie' : 'Gallery';
+  const contactLocationLabel =
+    language === 'de'
+      ? 'Kontakt & Anfahrt'
+      : language === 'fr'
+        ? 'Contact & accès'
+        : 'Contact & Location';
 
-  const navLinks = [
-    { id: 'home', label: t.drawerNav.home, selector: '#opt4-hero', type: 'homeTop' as const },
-    {
-      id: 'accommodation',
-      label: isOption2 ? roomsLabel : t.drawerNav.accommodation,
-      selector: isOption2 ? '/rooms' : '#opt4-highlights',
-      type: 'accommodation' as const,
-    },
-    ...(isOption2 && onOpenMealPlans
-      ? [
-          {
-            id: 'meal-plans',
-            label: mealPlansLabel,
-            selector: '/meal-plans',
-            type: 'meal-plans' as const,
-          },
-        ]
-      : []),
-    {
-      id: 'offers',
-      label: t.drawerNav.specialOffers,
-      selector: isOption2 ? '/offers' : '#opt4-offers-scroll',
-      type: isOption2 ? ('offers' as const) : ('home' as const),
-    },
-    { id: 'resort', label: t.drawerNav.resort, selector: '#opt4-welcome', type: 'home' as const },
-    {
-      id: 'dining',
-      label: t.drawerNav.diningBars,
-      selector: '#opt4-explore',
-      type: 'home' as const,
-    },
-    {
-      id: 'zanzibar',
-      label: t.drawerNav.aboutZanzibar,
-      selector: '#opt4-about-scroll',
-      type: 'home' as const,
-    },
-    {
-      id: 'community',
-      label: t.drawerNav.communityProject,
-      selector: '#opt4-contact-info-scroll',
-      type: 'home' as const,
-    },
-    {
-      id: 'contact',
-      label: t.drawerNav.contactUs,
-      selector: '/contact',
-      type: 'current' as const,
-    },
-  ];
+  const navLinks = isOption2
+    ? [
+        { id: 'home', label: t.drawerNav.home, selector: '/option-2', type: 'homeTop' as const },
+        {
+          id: 'accommodation',
+          label: roomsLabel,
+          selector: '/option-2/rooms',
+          type: 'accommodation' as const,
+        },
+        {
+          id: 'offers',
+          label: offersLabel,
+          selector: '/option-2/offers',
+          type: 'offers' as const,
+        },
+        ...(onOpenMealPlans
+          ? [
+              {
+                id: 'meal-plans',
+                label: mealPlansLabel,
+                selector: '/option-2/meal-plans',
+                type: 'meal-plans' as const,
+              },
+            ]
+          : []),
+        {
+          id: 'gallery',
+          label: galleryLabel,
+          selector: '#opt4-gallery',
+          type: 'home' as const,
+        },
+        {
+          id: 'contact',
+          label: contactLocationLabel,
+          selector: '/option-2/contact',
+          type: 'current' as const,
+        },
+      ]
+    : [
+        { id: 'home', label: t.drawerNav.home, selector: '#opt4-hero', type: 'homeTop' as const },
+        {
+          id: 'accommodation',
+          label: t.drawerNav.accommodation,
+          selector: '#opt4-highlights',
+          type: 'accommodation' as const,
+        },
+        {
+          id: 'offers',
+          label: t.drawerNav.specialOffers,
+          selector: '#opt4-offers-scroll',
+          type: 'home' as const,
+        },
+        { id: 'resort', label: t.drawerNav.resort, selector: '#opt4-welcome', type: 'home' as const },
+        {
+          id: 'dining',
+          label: t.drawerNav.diningBars,
+          selector: '#opt4-explore',
+          type: 'home' as const,
+        },
+        {
+          id: 'zanzibar',
+          label: t.drawerNav.aboutZanzibar,
+          selector: '#opt4-about-scroll',
+          type: 'home' as const,
+        },
+        {
+          id: 'community',
+          label: t.drawerNav.communityProject,
+          selector: '#opt4-contact-info-scroll',
+          type: 'home' as const,
+        },
+        {
+          id: 'contact',
+          label: t.drawerNav.contactUs,
+          selector: '/contact',
+          type: 'current' as const,
+        },
+      ];
 
   const handleNavClick = (link: (typeof navLinks)[number]) => {
     setMobileMenuOpen(false);
@@ -460,7 +498,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
             aria-label="Primary Navigation"
             className={`hidden lg:flex items-center justify-center px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase text-white/95 ${
               isOption2
-                ? 'gap-3 xl:gap-4.5 tracking-[0.1em] xl:tracking-[0.13em]'
+                ? 'gap-5 xl:gap-7 tracking-[0.12em] xl:tracking-[0.15em]'
                 : 'gap-3.5 xl:gap-5 tracking-[0.11em] xl:tracking-[0.14em]'
             }`}
           >
