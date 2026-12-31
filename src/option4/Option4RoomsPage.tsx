@@ -24,6 +24,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface Option4RoomsPageProps {
   initialRoomId?: string | null;
   onNavigateHome: (sectionSelector?: string) => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans?: () => void;
   onOpenFaq?: () => void;
   onNavigateContact?: () => void;
@@ -53,6 +54,7 @@ function addDays(isoDate: string, days: number): string {
 export const Option4RoomsPage: React.FC<Option4RoomsPageProps> = ({
   initialRoomId,
   onNavigateHome,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   onNavigateContact,
@@ -262,6 +264,7 @@ export const Option4RoomsPage: React.FC<Option4RoomsPageProps> = ({
           onNavigateAccommodation={(roomId) =>
             roomId ? handleSelectRoomLink(roomId) : scrollToElement('#rooms-list')
           }
+          onOpenOffers={onOpenOffers}
           onOpenMealPlans={onOpenMealPlans}
           onOpenFaq={onOpenFaq}
           onNavigateContact={onNavigateContact}
@@ -589,6 +592,7 @@ export const Option4RoomsPage: React.FC<Option4RoomsPageProps> = ({
         onSelectDining={() => onNavigateHome('#opt4-explore')}
         onNavigateSection={(selector) => onNavigateHome(selector)}
         onOpenAccommodation={() => scrollToElement('#rooms-list')}
+        onOpenOffers={onOpenOffers}
         onOpenMealPlans={onOpenMealPlans}
         onOpenFaq={onOpenFaq}
         onOpenContact={onNavigateContact}
@@ -604,6 +608,7 @@ export const Option4RoomsPage: React.FC<Option4RoomsPageProps> = ({
         currentPage="rooms"
         onNavigateHome={onNavigateHome}
         onOpenAccommodation={() => scrollToElement('#rooms-list')}
+        onOpenOffers={onOpenOffers}
         onOpenMealPlans={onOpenMealPlans}
         onOpenFaq={onOpenFaq}
         onOpenContact={onNavigateContact}

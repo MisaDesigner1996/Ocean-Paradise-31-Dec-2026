@@ -10,13 +10,14 @@ interface Option4SubpageHeaderProps {
   mobileMenuOpen: boolean;
   onNavigateHome: (sectionSelector?: string) => void;
   onNavigateAccommodation: (roomId?: string | null) => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans?: () => void;
   onOpenFaq?: () => void;
   onNavigateContact?: () => void;
   bookingHref?: string;
   onBookingClick: () => void;
   solidHeader?: boolean;
-  activeNavId?: 'rooms' | 'accommodation' | 'meal-plans' | 'faq' | 'contact';
+  activeNavId?: 'rooms' | 'offers' | 'accommodation' | 'meal-plans' | 'faq' | 'contact';
 }
 
 /**
@@ -28,6 +29,7 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
   mobileMenuOpen,
   onNavigateHome,
   onNavigateAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   onNavigateContact,
@@ -41,6 +43,8 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
 
   const roomsLabel =
     language === 'de' ? 'Zimmer' : language === 'fr' ? 'Chambres' : 'Rooms';
+  const mealPlansLabel =
+    language === 'de' ? 'Verpflegung' : language === 'fr' ? 'Formules' : 'Meal Plans';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 90);
@@ -52,7 +56,10 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
   const navLinks = [
     { id: 'home', label: t.drawerNav.home, selector: '/' },
     { id: 'rooms', label: roomsLabel, selector: '/rooms' },
-    { id: 'offers', label: t.drawerNav.specialOffers, selector: '#opt4-offers-scroll' },
+    ...(onOpenMealPlans
+      ? [{ id: 'meal-plans', label: mealPlansLabel, selector: '/meal-plans' }]
+      : []),
+    { id: 'offers', label: t.drawerNav.specialOffers, selector: '/offers' },
     { id: 'resort', label: t.drawerNav.resort, selector: '#opt4-welcome' },
     { id: 'dining', label: t.drawerNav.diningBars, selector: '#opt4-explore' },
     { id: 'zanzibar', label: t.drawerNav.aboutZanzibar, selector: '#opt4-about-scroll' },
@@ -63,6 +70,8 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
   const handleSearchNavigate = (item: { key: string; selector: string }) => {
     if (item.key === 'accommodation') {
       onNavigateAccommodation(null);
+    } else if (item.key === 'offers' && onOpenOffers) {
+      onOpenOffers();
     } else if (item.key === 'meal-plans' && onOpenMealPlans) {
       onOpenMealPlans();
     } else if (item.key === 'faq' && onOpenFaq) {
@@ -239,7 +248,7 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
         {/* Centered Uppercase Nav Row (identical to Option 1) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center justify-center gap-3.5 xl:gap-5 px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.11em] xl:tracking-[0.14em] text-white/95"
+          className="hidden lg:flex items-center justify-center gap-3 xl:gap-4.5 px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.1em] xl:tracking-[0.13em] text-white/95"
         >
           {navLinks.map((link) => {
             const isCurrent =
@@ -256,6 +265,10 @@ export const Option4SubpageHeader: React.FC<Option4SubpageHeaderProps> = ({
                     onNavigateHome();
                   } else if (link.id === 'rooms') {
                     onNavigateAccommodation(null);
+                  } else if (link.id === 'meal-plans' && onOpenMealPlans) {
+                    onOpenMealPlans();
+                  } else if (link.id === 'offers' && onOpenOffers) {
+                    onOpenOffers();
                   } else if (link.id === 'contact' && onNavigateContact) {
                     onNavigateContact();
                   } else {

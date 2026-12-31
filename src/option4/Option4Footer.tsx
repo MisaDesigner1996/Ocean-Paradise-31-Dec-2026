@@ -17,6 +17,7 @@ interface Option4FooterProps {
   onSelectDining: (venueId: string) => void;
   onNavigateSection: (selector: string) => void;
   onOpenAccommodation?: () => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans?: () => void;
   onOpenFaq?: () => void;
   onOpenContact?: () => void;
@@ -31,6 +32,7 @@ export const Option4Footer: React.FC<Option4FooterProps> = ({
   onSelectDining,
   onNavigateSection,
   onOpenAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   onOpenContact,
@@ -108,7 +110,7 @@ export const Option4Footer: React.FC<Option4FooterProps> = ({
               {onOpenMealPlans && (
                 <li>
                   <a
-                    href="#meal-plans"
+                    href="/meal-plans"
                     onClick={(e) => {
                       e.preventDefault();
                       onOpenMealPlans();
@@ -191,10 +193,14 @@ export const Option4Footer: React.FC<Option4FooterProps> = ({
             <ul className="space-y-0.5 sm:space-y-1.5">
               <li>
                 <a
-                  href="#opt4-offers-scroll"
+                  href={onOpenOffers ? '/offers' : '#opt4-offers-scroll'}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateSection('#opt4-offers-scroll');
+                    if (onOpenOffers) {
+                      onOpenOffers();
+                    } else {
+                      onNavigateSection('#opt4-offers-scroll');
+                    }
                   }}
                   className="min-h-[40px] sm:min-h-0 flex items-center sm:inline hover:text-[#00afc0] transition-colors"
                 >
@@ -396,10 +402,14 @@ export const Option4Footer: React.FC<Option4FooterProps> = ({
               {t.nav.dining}
             </a>
             <a
-              href="#opt4-offers-scroll"
+              href={onOpenOffers ? '/offers' : '#opt4-offers-scroll'}
               onClick={(e) => {
                 e.preventDefault();
-                onNavigateSection('#opt4-offers-scroll');
+                if (onOpenOffers) {
+                  onOpenOffers();
+                } else {
+                  onNavigateSection('#opt4-offers-scroll');
+                }
               }}
               className="hover:text-[#00afc0]"
             >

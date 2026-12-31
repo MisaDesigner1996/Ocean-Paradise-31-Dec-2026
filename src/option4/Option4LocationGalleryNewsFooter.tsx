@@ -20,6 +20,7 @@ interface Option4LocationGalleryNewsFooterProps {
   onSelectRoom: (roomId: string) => void;
   onSelectDining: (venueId: string) => void;
   onOpenAccommodation?: () => void;
+  onOpenOffers?: () => void;
   onOpenContact?: () => void;
 }
 
@@ -30,6 +31,7 @@ export const Option4LocationGalleryNewsFooter: React.FC<
   onSelectRoom,
   onSelectDining,
   onOpenAccommodation,
+  onOpenOffers,
   onOpenContact,
 }) => {
   const { t } = useLanguage();
@@ -222,6 +224,7 @@ export const Option4LocationGalleryNewsFooter: React.FC<
         onSelectDining={onSelectDining}
         onNavigateSection={(selector) => scrollTo(selector)}
         onOpenAccommodation={onOpenAccommodation}
+        onOpenOffers={onOpenOffers}
         onOpenContact={onOpenContact}
         includeCommunityLink={true}
         showLowerNavStrip={true}

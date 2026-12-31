@@ -15,6 +15,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface Option4HeroAndWelcomeProps {
   onOpenReadMore: () => void;
   onOpenAccommodation?: (roomId?: string | null) => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans?: () => void;
   onOpenFaq?: () => void;
   onOpenContact?: () => void;
@@ -40,6 +41,7 @@ function addDays(isoDate: string, days: number): string {
 export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
   onOpenReadMore,
   onOpenAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   onOpenContact,
@@ -170,11 +172,26 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
 
   const roomsLabel =
     language === 'de' ? 'Zimmer' : language === 'fr' ? 'Chambres' : 'Rooms';
+  const mealPlansLabel =
+    language === 'de' ? 'Verpflegung' : language === 'fr' ? 'Formules' : 'Meal Plans';
 
   const navLinks = [
-    { id: 'home', label: t.drawerNav.home, href: '/', isCurrent: true },
-    { id: 'accommodation', label: roomsLabel, href: '/rooms', isCurrent: false },
-    { id: 'offers', label: t.drawerNav.specialOffers, href: '#opt4-offers-scroll', isCurrent: false },
+    { id: 'home', label: t.drawerNav.home, href: '#opt4-hero', isCurrent: true },
+    {
+      id: 'accommodation',
+      label: simplifiedHomepage ? roomsLabel : t.drawerNav.accommodation,
+      href: simplifiedHomepage ? '/rooms' : '#opt4-highlights',
+      isCurrent: false,
+    },
+    ...(simplifiedHomepage && onOpenMealPlans
+      ? [{ id: 'meal-plans', label: mealPlansLabel, href: '/meal-plans', isCurrent: false }]
+      : []),
+    {
+      id: 'offers',
+      label: t.drawerNav.specialOffers,
+      href: simplifiedHomepage ? '/offers' : '#opt4-offers-scroll',
+      isCurrent: false,
+    },
     { id: 'resort', label: t.drawerNav.resort, href: '#opt4-welcome', isCurrent: false },
     { id: 'dining', label: t.drawerNav.diningBars, href: '#opt4-explore', isCurrent: false },
     { id: 'zanzibar', label: t.drawerNav.aboutZanzibar, href: '#opt4-about-scroll', isCurrent: false },
@@ -288,6 +305,8 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
                   handleBeforeSearchNavigate();
                   if (item.key === 'accommodation' && onOpenAccommodation) {
                     onOpenAccommodation();
+                  } else if (item.key === 'offers' && onOpenOffers) {
+                    onOpenOffers();
                   } else if (item.key === 'meal-plans' && onOpenMealPlans) {
                     onOpenMealPlans();
                   } else if (item.key === 'faq' && onOpenFaq) {
@@ -423,6 +442,8 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
                     handleBeforeSearchNavigate();
                     if (item.key === 'accommodation' && onOpenAccommodation) {
                       onOpenAccommodation();
+                    } else if (item.key === 'offers' && onOpenOffers) {
+                      onOpenOffers();
                     } else if (item.key === 'meal-plans' && onOpenMealPlans) {
                       onOpenMealPlans();
                     } else if (item.key === 'faq' && onOpenFaq) {
@@ -446,7 +467,11 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
           {/* Centered Uppercase Nav Row + Search Icon (Desktop only; mobile/tablet use hamburger drawer) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center gap-3.5 xl:gap-5 px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.11em] xl:tracking-[0.14em] text-white/95"
+            className={`hidden lg:flex items-center justify-center px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase text-white/95 ${
+              simplifiedHomepage
+                ? 'gap-3 xl:gap-4.5 tracking-[0.1em] xl:tracking-[0.13em]'
+                : 'gap-3.5 xl:gap-5 tracking-[0.11em] xl:tracking-[0.14em]'
+            }`}
           >
             {navLinks.map((link) => (
               <a
@@ -459,6 +484,10 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
                     scrollTo('#opt4-hero');
                   } else if (link.id === 'accommodation' && onOpenAccommodation) {
                     onOpenAccommodation();
+                  } else if (link.id === 'meal-plans' && onOpenMealPlans) {
+                    onOpenMealPlans();
+                  } else if (link.id === 'offers' && onOpenOffers) {
+                    onOpenOffers();
                   } else if (link.id === 'contact' && onOpenContact) {
                     onOpenContact();
                   } else {
@@ -483,6 +512,8 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
                   handleBeforeSearchNavigate();
                   if (item.key === 'accommodation' && onOpenAccommodation) {
                     onOpenAccommodation();
+                  } else if (item.key === 'offers' && onOpenOffers) {
+                    onOpenOffers();
                   } else if (item.key === 'meal-plans' && onOpenMealPlans) {
                     onOpenMealPlans();
                   } else if (item.key === 'faq' && onOpenFaq) {
@@ -749,6 +780,9 @@ export const Option4HeroAndWelcome: React.FC<Option4HeroAndWelcomeProps> = ({
           if (selector) scrollTo(selector);
         }}
         onOpenAccommodation={onOpenAccommodation ? () => onOpenAccommodation() : undefined}
+        onOpenOffers={onOpenOffers}
+        onOpenMealPlans={onOpenMealPlans}
+        onOpenFaq={onOpenFaq}
         onOpenContact={onOpenContact}
         onScrollTo={(selector) => scrollTo(selector)}
         primaryCtaLabel={t.common.bookYourStay}

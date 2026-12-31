@@ -31,6 +31,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface Option4ContactPageProps {
   onNavigateHome: (sectionSelector?: string) => void;
   onNavigateAccommodation: (roomId?: string | null) => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans?: () => void;
   onOpenFaq?: () => void;
   alwaysVisibleMenu?: boolean;
@@ -40,6 +41,7 @@ interface Option4ContactPageProps {
 export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
   onNavigateHome,
   onNavigateAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   alwaysVisibleMenu = false,
@@ -152,20 +154,32 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
 
   const roomsLabel =
     language === 'de' ? 'Zimmer' : language === 'fr' ? 'Chambres' : 'Rooms';
+  const mealPlansLabel =
+    language === 'de' ? 'Verpflegung' : language === 'fr' ? 'Formules' : 'Meal Plans';
 
   const navLinks = [
-    { id: 'home', label: t.drawerNav.home, selector: '/', type: 'homeTop' as const },
+    { id: 'home', label: t.drawerNav.home, selector: '#opt4-hero', type: 'homeTop' as const },
     {
       id: 'accommodation',
-      label: roomsLabel,
-      selector: '/rooms',
+      label: isOption2 ? roomsLabel : t.drawerNav.accommodation,
+      selector: isOption2 ? '/rooms' : '#opt4-highlights',
       type: 'accommodation' as const,
     },
+    ...(isOption2 && onOpenMealPlans
+      ? [
+          {
+            id: 'meal-plans',
+            label: mealPlansLabel,
+            selector: '/meal-plans',
+            type: 'meal-plans' as const,
+          },
+        ]
+      : []),
     {
       id: 'offers',
       label: t.drawerNav.specialOffers,
-      selector: '#opt4-offers-scroll',
-      type: 'home' as const,
+      selector: isOption2 ? '/offers' : '#opt4-offers-scroll',
+      type: isOption2 ? ('offers' as const) : ('home' as const),
     },
     { id: 'resort', label: t.drawerNav.resort, selector: '#opt4-welcome', type: 'home' as const },
     {
@@ -200,6 +214,10 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
       scrollToElement('#contact-details');
     } else if (link.type === 'accommodation') {
       onNavigateAccommodation(null);
+    } else if (link.type === 'meal-plans' && onOpenMealPlans) {
+      onOpenMealPlans();
+    } else if (link.type === 'offers' && onOpenOffers) {
+      onOpenOffers();
     } else if (link.type === 'homeTop') {
       onNavigateHome();
     } else {
@@ -286,6 +304,8 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
                   setMobileMenuOpen(false);
                   if (item.key === 'accommodation') {
                     onNavigateAccommodation(null);
+                  } else if (item.key === 'offers' && onOpenOffers) {
+                    onOpenOffers();
                   } else if (item.key === 'meal-plans' && onOpenMealPlans) {
                     onOpenMealPlans();
                   } else if (item.key === 'faq' && onOpenFaq) {
@@ -417,6 +437,8 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
                     setMobileMenuOpen(false);
                     if (item.key === 'accommodation') {
                       onNavigateAccommodation(null);
+                    } else if (item.key === 'offers' && onOpenOffers) {
+                      onOpenOffers();
                     } else if (item.key === 'meal-plans' && onOpenMealPlans) {
                       onOpenMealPlans();
                     } else if (item.key === 'faq' && onOpenFaq) {
@@ -436,7 +458,11 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
           {/* Centered Uppercase Nav Row (Desktop only; mobile/tablet use hamburger drawer) */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden lg:flex items-center justify-center gap-3.5 xl:gap-5 px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase tracking-[0.11em] xl:tracking-[0.14em] text-white/95"
+            className={`hidden lg:flex items-center justify-center px-4 py-2.5 text-[10px] xl:text-[11px] font-normal uppercase text-white/95 ${
+              isOption2
+                ? 'gap-3 xl:gap-4.5 tracking-[0.1em] xl:tracking-[0.13em]'
+                : 'gap-3.5 xl:gap-5 tracking-[0.11em] xl:tracking-[0.14em]'
+            }`}
           >
             {navLinks.map((link) => (
               <a
@@ -465,6 +491,8 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
                   setMobileMenuOpen(false);
                   if (item.key === 'accommodation') {
                     onNavigateAccommodation(null);
+                  } else if (item.key === 'offers' && onOpenOffers) {
+                    onOpenOffers();
                   } else if (item.key === 'meal-plans' && onOpenMealPlans) {
                     onOpenMealPlans();
                   } else if (item.key === 'faq' && onOpenFaq) {
@@ -1001,6 +1029,7 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
         onSelectRoom={(roomId) => onNavigateAccommodation(roomId)}
         onSelectDining={() => onNavigateHome('#opt4-explore')}
         onNavigateSection={(selector) => onNavigateHome(selector)}
+        onOpenOffers={onOpenOffers}
         onOpenMealPlans={onOpenMealPlans}
         onOpenFaq={onOpenFaq}
         onOpenContact={() => scrollToElement('#contact-details')}
@@ -1017,6 +1046,9 @@ export const Option4ContactPage: React.FC<Option4ContactPageProps> = ({
         currentPage="contact"
         onNavigateHome={onNavigateHome}
         onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onOpenOffers={onOpenOffers}
+        onOpenMealPlans={onOpenMealPlans}
+        onOpenFaq={onOpenFaq}
         onScrollTo={scrollToElement}
         primaryCtaLabel={t.common.enquireNow}
         onPrimaryCta={() => scrollToElement('#contact-inquiry')}

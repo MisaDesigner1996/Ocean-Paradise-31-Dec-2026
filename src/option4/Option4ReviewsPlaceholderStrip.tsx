@@ -59,35 +59,36 @@ export const Option4ReviewsPlaceholderStrip: React.FC = () => {
     <section
       id="opt2-reviews"
       aria-label={copy.heading}
-      className="bg-[#f7fafb] border-b border-slate-200/80"
+      className="bg-[#f7fafb] border-y border-slate-200/80"
     >
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-6 sm:py-8">
+      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 py-8 sm:py-10">
         <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200/90">
           {platforms.map((platform) => (
             <div
               key={platform.id}
-              className="py-4 md:py-0 md:px-6 first:pt-0 first:md:pl-0 last:pb-0 last:md:pr-0 flex flex-col gap-1"
+              className="py-6 md:py-2 md:px-6 first:pt-0 last:pb-0 flex flex-col items-center text-center gap-2"
             >
-              <div className="flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 text-sm font-medium uppercase tracking-[0.08em] text-[#1f335c]">
-                  <Award className="w-4 h-4 text-[#00afc0] shrink-0" aria-hidden="true" />
-                  <span>{platform.name}</span>
-                </span>
-                <a
-                  href={platform.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[11px] font-medium text-[#1f335c] hover:text-[#00afc0] underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
-                >
-                  <span>{copy.linkLabel}</span>
-                  <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                </a>
-              </div>
-              <p className="text-xs font-light text-[#596575]">
+              <Award
+                className="w-6 h-6 sm:w-7 sm:h-7 text-[#00afc0] stroke-[1.75] shrink-0"
+                aria-hidden="true"
+              />
+              <span className="text-base sm:text-lg font-medium uppercase tracking-[0.08em] text-[#1f335c]">
+                {platform.name}
+              </span>
+              <p className="text-[13px] sm:text-sm font-light text-[#596575]">
                 <span>{platform.award}</span>
                 <span aria-hidden="true"> · </span>
                 <span>{platform.rating}</span>
               </p>
+              <a
+                href={platform.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center justify-center gap-1.5 text-xs sm:text-[13px] font-medium text-[#1f335c] hover:text-[#00afc0] underline underline-offset-4 whitespace-nowrap shrink-0 transition-colors"
+              >
+                <span>{copy.linkLabel}</span>
+                <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              </a>
             </div>
           ))}
         </div>

@@ -9,6 +9,7 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface Option4FaqPageProps {
   onNavigateHome: (sectionSelector?: string) => void;
   onNavigateAccommodation: (roomId?: string | null) => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans: () => void;
   onNavigateContact?: () => void;
 }
@@ -22,6 +23,7 @@ interface FaqItem {
 export const Option4FaqPage: React.FC<Option4FaqPageProps> = ({
   onNavigateHome,
   onNavigateAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onNavigateContact,
 }) => {
@@ -228,6 +230,7 @@ export const Option4FaqPage: React.FC<Option4FaqPageProps> = ({
           mobileMenuOpen={mobileMenuOpen}
           onNavigateHome={onNavigateHome}
           onNavigateAccommodation={onNavigateAccommodation}
+          onOpenOffers={onOpenOffers}
           onOpenMealPlans={onOpenMealPlans}
           onOpenFaq={() => scrollToElement('#faq-hero')}
           onNavigateContact={onNavigateContact}
@@ -357,6 +360,7 @@ export const Option4FaqPage: React.FC<Option4FaqPageProps> = ({
         onSelectDining={() => onNavigateHome('#opt4-explore')}
         onNavigateSection={(selector) => onNavigateHome(selector)}
         onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onOpenOffers={onOpenOffers}
         onOpenMealPlans={onOpenMealPlans}
         onOpenFaq={() => scrollToElement('#faq-hero')}
         onOpenContact={onNavigateContact}
@@ -372,6 +376,7 @@ export const Option4FaqPage: React.FC<Option4FaqPageProps> = ({
         currentPage="faq"
         onNavigateHome={onNavigateHome}
         onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onOpenOffers={onOpenOffers}
         onOpenContact={onNavigateContact}
         onScrollTo={scrollToElement}
         primaryCtaLabel={t.common.bookYourStay}

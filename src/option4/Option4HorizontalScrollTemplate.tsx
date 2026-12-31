@@ -23,6 +23,8 @@ interface Option4HorizontalScrollTemplateProps<T extends HorizontalScrollBlockIt
   imageAspectClassName?: string;
   rowGapClassName?: string;
   textContainerClassName?: string;
+  actionLabel?: string;
+  onActionClick?: () => void;
   onSelectItem: (item: T) => void;
 }
 
@@ -38,6 +40,8 @@ export function Option4HorizontalScrollTemplate<T extends HorizontalScrollBlockI
   imageAspectClassName = 'aspect-[3/4]',
   rowGapClassName = 'gap-5',
   textContainerClassName = '',
+  actionLabel,
+  onActionClick,
   onSelectItem,
 }: Option4HorizontalScrollTemplateProps<T>) {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -67,6 +71,18 @@ export function Option4HorizontalScrollTemplate<T extends HorizontalScrollBlockI
                 {text}
               </p>
             ))}
+
+            {actionLabel && onActionClick && (
+              <div>
+                <button
+                  type="button"
+                  onClick={onActionClick}
+                  className="min-h-[44px] inline-flex items-center text-[10px] sm:text-[11px] font-medium tracking-[0.18em] uppercase text-[#1f335c] hover:text-[#00afc0] underline underline-offset-4 cursor-pointer"
+                >
+                  {actionLabel}
+                </button>
+              </div>
+            )}
 
             <div className="flex items-center gap-2.5 pt-2">
               <button

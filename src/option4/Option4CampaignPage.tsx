@@ -12,6 +12,7 @@ interface Option4CampaignPageProps {
   campaignSlug: string;
   onNavigateHome: (sectionSelector?: string) => void;
   onNavigateAccommodation: (roomId?: string | null) => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans: () => void;
   onOpenFaq: () => void;
   onNavigateContact: () => void;
@@ -34,6 +35,7 @@ export const Option4CampaignPage: React.FC<Option4CampaignPageProps> = ({
   campaignSlug,
   onNavigateHome,
   onNavigateAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   onNavigateContact,
@@ -120,6 +122,7 @@ export const Option4CampaignPage: React.FC<Option4CampaignPageProps> = ({
             mobileMenuOpen={mobileMenuOpen}
             onNavigateHome={onNavigateHome}
             onNavigateAccommodation={onNavigateAccommodation}
+            onOpenOffers={onOpenOffers}
             onOpenMealPlans={onOpenMealPlans}
             onOpenFaq={onOpenFaq}
             onNavigateContact={onNavigateContact}
@@ -168,6 +171,7 @@ export const Option4CampaignPage: React.FC<Option4CampaignPageProps> = ({
               mobileMenuOpen={mobileMenuOpen}
               onNavigateHome={onNavigateHome}
               onNavigateAccommodation={onNavigateAccommodation}
+              onOpenOffers={onOpenOffers}
               onOpenMealPlans={onOpenMealPlans}
               onOpenFaq={onOpenFaq}
               onNavigateContact={onNavigateContact}
@@ -389,6 +393,7 @@ export const Option4CampaignPage: React.FC<Option4CampaignPageProps> = ({
         onSelectDining={() => onNavigateHome('#opt4-explore')}
         onNavigateSection={(selector) => onNavigateHome(selector)}
         onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onOpenOffers={onOpenOffers}
         onOpenMealPlans={onOpenMealPlans}
         onOpenFaq={onOpenFaq}
         onOpenContact={onNavigateContact}
@@ -405,6 +410,7 @@ export const Option4CampaignPage: React.FC<Option4CampaignPageProps> = ({
         currentPage="home"
         onNavigateHome={onNavigateHome}
         onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onOpenOffers={onOpenOffers}
         onOpenContact={onNavigateContact}
         onScrollTo={scrollToElement}
         primaryCtaLabel={t.common.bookYourStay}

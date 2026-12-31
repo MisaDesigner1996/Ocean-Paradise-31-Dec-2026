@@ -3,7 +3,14 @@ import { X } from 'lucide-react';
 import { RESORT_CONTACT, RESORT_LOGO } from '../data/resortData';
 import { useLanguage } from '../i18n/LanguageContext';
 
-export type Option4CurrentPage = 'home' | 'rooms' | 'accommodation' | 'meal-plans' | 'faq' | 'contact';
+export type Option4CurrentPage =
+  | 'home'
+  | 'rooms'
+  | 'offers'
+  | 'accommodation'
+  | 'meal-plans'
+  | 'faq'
+  | 'contact';
 
 interface Option4NavDrawerProps {
   open: boolean;
@@ -11,6 +18,7 @@ interface Option4NavDrawerProps {
   currentPage: Option4CurrentPage;
   onNavigateHome: (sectionSelector?: string) => void;
   onOpenAccommodation?: () => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans?: () => void;
   onOpenFaq?: () => void;
   onOpenContact?: () => void;
@@ -25,6 +33,7 @@ export const Option4NavDrawer: React.FC<Option4NavDrawerProps> = ({
   currentPage,
   onNavigateHome,
   onOpenAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   onOpenContact,
@@ -88,8 +97,8 @@ export const Option4NavDrawer: React.FC<Option4NavDrawerProps> = ({
     },
     {
       id: 'rooms',
-      label: roomsLabel,
-      href: '/rooms',
+      label: onOpenOffers ? roomsLabel : dn.accommodation,
+      href: onOpenOffers ? '/rooms' : '#opt4-highlights',
       isActive: currentPage === 'rooms' || currentPage === 'accommodation',
       onClick: () => {
         if (currentPage === 'rooms' && onScrollTo) {
@@ -111,7 +120,7 @@ export const Option4NavDrawer: React.FC<Option4NavDrawerProps> = ({
           {
             id: 'meal-plans',
             label: mealPlansLabel,
-            href: '#meal-plans',
+            href: '/meal-plans',
             isActive: currentPage === 'meal-plans',
             onClick: () => {
               onClose();
@@ -123,8 +132,19 @@ export const Option4NavDrawer: React.FC<Option4NavDrawerProps> = ({
     {
       id: 'special-offers',
       label: dn.specialOffers,
-      href: '#opt4-offers-scroll',
-      onClick: () => scrollOrNavigateHome('#opt4-offers-scroll'),
+      href: onOpenOffers ? '/offers' : '#opt4-offers-scroll',
+      isActive: currentPage === 'offers',
+      onClick: () => {
+        if (currentPage === 'offers' && onScrollTo) {
+          onClose();
+          onScrollTo('#offers-list');
+        } else if (onOpenOffers) {
+          onClose();
+          onOpenOffers();
+        } else {
+          scrollOrNavigateHome('#opt4-offers-scroll');
+        }
+      },
     },
     {
       id: 'resort',

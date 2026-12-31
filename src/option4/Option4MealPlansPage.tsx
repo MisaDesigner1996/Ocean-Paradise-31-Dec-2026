@@ -10,8 +10,10 @@ import { useLanguage } from '../i18n/LanguageContext';
 interface Option4MealPlansPageProps {
   onNavigateHome: (sectionSelector?: string) => void;
   onNavigateAccommodation: (roomId?: string | null) => void;
+  onOpenOffers?: () => void;
   onOpenFaq?: () => void;
   onNavigateContact?: () => void;
+  isOption2?: boolean;
 }
 
 const FR_MEAL_PLAN_COPY: Record<
@@ -73,8 +75,10 @@ const FR_MEAL_PLAN_COPY: Record<
 export const Option4MealPlansPage: React.FC<Option4MealPlansPageProps> = ({
   onNavigateHome,
   onNavigateAccommodation,
+  onOpenOffers,
   onOpenFaq,
   onNavigateContact,
+  isOption2 = false,
 }) => {
   const { language, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -225,10 +229,12 @@ export const Option4MealPlansPage: React.FC<Option4MealPlansPageProps> = ({
           mobileMenuOpen={mobileMenuOpen}
           onNavigateHome={onNavigateHome}
           onNavigateAccommodation={onNavigateAccommodation}
+          onOpenOffers={onOpenOffers}
           onOpenMealPlans={() => scrollToElement('#meal-plans-hero')}
           onOpenFaq={onOpenFaq}
           onNavigateContact={onNavigateContact}
           onBookingClick={() => onNavigateHome('#opt4-booking')}
+          activeNavId="meal-plans"
         />
 
         <div className="relative z-10 max-w-[960px] mx-auto px-4 sm:px-8 pt-6 pb-12 sm:pb-14 text-center space-y-3">
@@ -423,13 +429,14 @@ export const Option4MealPlansPage: React.FC<Option4MealPlansPageProps> = ({
         onSelectDining={() => onNavigateHome('#opt4-explore')}
         onNavigateSection={(selector) => onNavigateHome(selector)}
         onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onOpenOffers={onOpenOffers}
         onOpenMealPlans={() => scrollToElement('#meal-plans-hero')}
         onOpenFaq={onOpenFaq}
         onOpenContact={onNavigateContact}
         onLogoClick={() => onNavigateHome()}
         includeCommunityLink={true}
-        showLowerNavStrip={true}
-        showResourceLinks={true}
+        showLowerNavStrip={isOption2}
+        showResourceLinks={isOption2}
       />
 
       <Option4NavDrawer
@@ -438,6 +445,9 @@ export const Option4MealPlansPage: React.FC<Option4MealPlansPageProps> = ({
         currentPage="meal-plans"
         onNavigateHome={onNavigateHome}
         onOpenAccommodation={() => onNavigateAccommodation(null)}
+        onOpenOffers={onOpenOffers}
+        onOpenMealPlans={() => scrollToElement('#meal-plans-hero')}
+        onOpenFaq={onOpenFaq}
         onOpenContact={onNavigateContact}
         onScrollTo={scrollToElement}
         primaryCtaLabel={t.common.bookYourStay}

@@ -29,6 +29,7 @@ import { Option4ReviewsPlaceholderStrip } from './Option4ReviewsPlaceholderStrip
 
 interface Option4HomePageProps {
   onOpenAccommodation?: (roomId?: string | null) => void;
+  onOpenOffers?: () => void;
   onOpenMealPlans?: () => void;
   onOpenFaq?: () => void;
   onOpenContact?: () => void;
@@ -50,6 +51,7 @@ type InfoModalKey =
 
 export const Option4HomePage: React.FC<Option4HomePageProps> = ({
   onOpenAccommodation,
+  onOpenOffers,
   onOpenMealPlans,
   onOpenFaq,
   onOpenContact,
@@ -299,6 +301,7 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
         <Option4HeroAndWelcome
           onOpenReadMore={() => setReadMoreOpen(true)}
           onOpenAccommodation={onOpenAccommodation}
+          onOpenOffers={onOpenOffers}
           onOpenMealPlans={onOpenMealPlans}
           onOpenFaq={onOpenFaq}
           onOpenContact={onOpenContact}
@@ -310,8 +313,6 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
 
         {simplifiedHomepage ? (
           <>
-            <Option4ReviewsPlaceholderStrip />
-
             <Option4HighlightScrollSection
               blocks={option2RoomBlocks}
               skipSectionLocalization
@@ -319,18 +320,20 @@ export const Option4HomePage: React.FC<Option4HomePageProps> = ({
               onExploreAllRooms={onOpenAccommodation ? () => onOpenAccommodation() : undefined}
             />
 
-            <div className="border-t border-slate-100">
-              <Option4OffersScrollSection
-                showDatesAndAutoHide
-                onSelectOfferBlock={handleSelectOfferBlock}
-              />
-            </div>
+            <Option4ReviewsPlaceholderStrip />
+
+            <Option4OffersScrollSection
+              showDatesAndAutoHide
+              onSelectOfferBlock={handleSelectOfferBlock}
+              onExploreAllOffers={onOpenOffers}
+            />
 
             <Option4Footer
               onSelectRoom={handleFooterSelectRoom}
               onSelectDining={handleFooterSelectDining}
               onNavigateSection={handleNavigateSection}
               onOpenAccommodation={onOpenAccommodation ? () => onOpenAccommodation() : undefined}
+              onOpenOffers={onOpenOffers}
               onOpenMealPlans={onOpenMealPlans}
               onOpenFaq={onOpenFaq}
               onOpenContact={onOpenContact}

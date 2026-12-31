@@ -7,6 +7,7 @@ import { useEffect, useState } from 'react';
 import { LanguageProvider } from './i18n/LanguageContext';
 import { Option4HomePage } from './option4/Option4HomePage';
 import { Option4RoomsPage } from './option4/Option4RoomsPage';
+import { Option4OffersPage } from './option4/Option4OffersPage';
 import { Option4AccommodationPage } from './option4/Option4AccommodationPage';
 import { Option4MealPlansPage } from './option4/Option4MealPlansPage';
 import { Option4FaqPage } from './option4/Option4FaqPage';
@@ -15,7 +16,15 @@ import { DEFAULT_CAMPAIGN_SLUG, resolveCampaignSlug } from './option4/option4Cam
 import { Option4ContactPage } from './option4/Option4ContactPage';
 
 type DesignVersion = 'option1' | 'option2';
-type Option4Page = 'home' | 'rooms' | 'accommodation' | 'meal-plans' | 'faq' | 'campaign' | 'contact';
+type Option4Page =
+  | 'home'
+  | 'rooms'
+  | 'offers'
+  | 'accommodation'
+  | 'meal-plans'
+  | 'faq'
+  | 'campaign'
+  | 'contact';
 
 function resolveVersionFromLocation(): DesignVersion {
   if (typeof window === 'undefined') return 'option1';
@@ -38,15 +47,26 @@ function resolveVersionFromLocation(): DesignVersion {
 
 function resolvePageFromLocation(): Option4Page {
   if (typeof window === 'undefined') return 'home';
+  const isOpt2 = resolveVersionFromLocation() === 'option2';
   const path = window.location.pathname.toLowerCase();
   const hash = window.location.hash.toLowerCase();
   if (
-    path.startsWith('/rooms') ||
-    path.startsWith('/option-2/rooms') ||
-    hash === '#rooms' ||
-    hash === '#/rooms'
+    isOpt2 &&
+    (path.startsWith('/option-2/rooms') ||
+      path.startsWith('/rooms') ||
+      hash === '#rooms' ||
+      hash === '#/rooms')
   ) {
     return 'rooms';
+  }
+  if (
+    isOpt2 &&
+    (path.startsWith('/option-2/offers') ||
+      path.startsWith('/offers') ||
+      hash === '#offers' ||
+      hash === '#/offers')
+  ) {
+    return 'offers';
   }
   if (
     path.startsWith('/accommodation') ||
@@ -57,26 +77,29 @@ function resolvePageFromLocation(): Option4Page {
     return 'accommodation';
   }
   if (
-    path.startsWith('/meal-plans') ||
-    path.startsWith('/option-2/meal-plans') ||
-    hash === '#meal-plans' ||
-    hash === '#/meal-plans'
+    isOpt2 &&
+    (path.startsWith('/option-2/meal-plans') ||
+      path.startsWith('/meal-plans') ||
+      hash === '#meal-plans' ||
+      hash === '#/meal-plans')
   ) {
     return 'meal-plans';
   }
   if (
-    path.startsWith('/faq') ||
-    path.startsWith('/option-2/faq') ||
-    hash === '#faq' ||
-    hash === '#/faq'
+    isOpt2 &&
+    (path.startsWith('/option-2/faq') ||
+      path.startsWith('/faq') ||
+      hash === '#faq' ||
+      hash === '#/faq')
   ) {
     return 'faq';
   }
   if (
-    path.startsWith('/campaign') ||
-    path.startsWith('/option-2/campaign') ||
-    hash.startsWith('#campaign') ||
-    hash.startsWith('#/campaign')
+    isOpt2 &&
+    (path.startsWith('/option-2/campaign') ||
+      path.startsWith('/campaign') ||
+      hash.startsWith('#campaign') ||
+      hash.startsWith('#/campaign'))
   ) {
     return 'campaign';
   }
@@ -114,24 +137,24 @@ function updateBrowserRoute(version: DesignVersion, page: Option4Page, campaignS
     version === 'option2'
       ? page === 'rooms'
         ? '/option-2/rooms'
-        : page === 'accommodation'
-          ? '/option-2/accommodation'
-          : page === 'meal-plans'
-            ? '/option-2/meal-plans'
-            : page === 'faq'
-              ? '/option-2/faq'
-              : page === 'campaign'
-                ? `/option-2/campaign/${resolveCampaignSlug(campaignSlug)}`
-                : page === 'contact'
-                  ? '/option-2/contact'
-                  : '/option-2'
-      : page === 'rooms'
-        ? '/rooms'
-        : page === 'accommodation'
-          ? '/accommodation'
-          : page === 'contact'
-            ? '/contact'
-            : '/';
+        : page === 'offers'
+          ? '/option-2/offers'
+          : page === 'accommodation'
+            ? '/option-2/accommodation'
+            : page === 'meal-plans'
+              ? '/option-2/meal-plans'
+              : page === 'faq'
+                ? '/option-2/faq'
+                : page === 'campaign'
+                  ? `/option-2/campaign/${resolveCampaignSlug(campaignSlug)}`
+                  : page === 'contact'
+                    ? '/option-2/contact'
+                    : '/option-2'
+      : page === 'accommodation'
+        ? '/accommodation'
+        : page === 'contact'
+          ? '/contact'
+          : '/';
   if (window.location.pathname !== targetPath || window.location.search) {
     try {
       window.history.pushState({ version, page }, '', targetPath);
@@ -163,18 +186,28 @@ function AppContent() {
   useEffect(() => {
     if (typeof document === 'undefined') return;
     const isOpt2 = designVersion === 'option2';
-    const nextTitle =
-      activePage === 'rooms'
+    const nextTitle = !isOpt2
+      ? 'Ocean Paradise Resort & Spa Zanzibar | Luxury Beachfront Resort'
+      : activePage === 'rooms'
         ? 'Rooms | Ocean Paradise Resort & Spa Zanzibar'
-        : isOpt2
-          ? 'Ocean Paradise Resort & Spa Zanzibar | Four-Star Beachfront Resort'
-          : 'Ocean Paradise Resort & Spa Zanzibar | Luxury Beachfront Resort';
-    const nextDesc =
-      activePage === 'rooms'
+        : activePage === 'offers'
+          ? 'Offers | Ocean Paradise Resort & Spa Zanzibar'
+          : activePage === 'meal-plans'
+            ? 'Meal Plans | Ocean Paradise Resort & Spa Zanzibar'
+            : activePage === 'contact'
+              ? 'Contact & Location | Ocean Paradise Resort & Spa Zanzibar'
+              : 'Ocean Paradise Resort & Spa Zanzibar | Four-Star Beachfront Resort';
+    const nextDesc = !isOpt2
+      ? "An authentic luxury tropical beachfront resort set across 6.5 hectares of lush gardens along Zanzibar's picturesque North East coast in Pwani Mchangani."
+      : activePage === 'rooms'
         ? 'Explore our Standard Garden, Deluxe, Deluxe Seafront, and Junior Suite rooms at Ocean Paradise Resort & Spa Zanzibar.'
-        : isOpt2
-          ? "An authentic four-star tropical beachfront resort set across 6.5 hectares of lush gardens along Zanzibar's picturesque North East coast in Pwani Mchangani."
-          : "An authentic luxury tropical beachfront resort set across 6.5 hectares of lush gardens along Zanzibar's picturesque North East coast in Pwani Mchangani.";
+        : activePage === 'offers'
+          ? 'View current direct booking offers including 10% off direct stays at Ocean Paradise Resort & Spa Zanzibar.'
+          : activePage === 'meal-plans'
+            ? 'Compare Half Board, Full Board, and All Inclusive meal plans at Ocean Paradise Resort & Spa Zanzibar.'
+            : activePage === 'contact'
+              ? 'Find Ocean Paradise Resort & Spa in Pwani Mchangani, Zanzibar, with contact details, inquiry form, directions, and an embedded map.'
+              : "An authentic four-star tropical beachfront resort set across 6.5 hectares of lush gardens along Zanzibar's picturesque North East coast in Pwani Mchangani.";
     document.title = nextTitle;
     const descEl = document.querySelector('meta[name="description"]');
     if (descEl) descEl.setAttribute('content', nextDesc);
@@ -203,7 +236,11 @@ function AppContent() {
     if (next === designVersion) return;
     const nextPage: Option4Page =
       next === 'option1' &&
-      (activePage === 'meal-plans' || activePage === 'faq' || activePage === 'campaign')
+      (activePage === 'rooms' ||
+        activePage === 'offers' ||
+        activePage === 'meal-plans' ||
+        activePage === 'faq' ||
+        activePage === 'campaign')
         ? 'home'
         : activePage;
     setDesignVersion(next);
@@ -214,6 +251,15 @@ function AppContent() {
     window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
+  const openAccommodationPage = (roomId: string | null = null) => {
+    setAccommodationRoomId(roomId);
+    setActivePage('accommodation');
+    updateBrowserRoute(designVersion, 'accommodation');
+    if (!roomId) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  };
+
   const openRoomsPage = (roomId: string | null = null) => {
     setAccommodationRoomId(roomId);
     setActivePage('rooms');
@@ -221,6 +267,12 @@ function AppContent() {
     if (!roomId) {
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
+  };
+
+  const openOffersPage = () => {
+    setActivePage('offers');
+    updateBrowserRoute(designVersion, 'offers');
+    window.scrollTo({ top: 0, behavior: 'auto' });
   };
 
   const openMealPlansPage = () => {
@@ -262,15 +314,26 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1e293b]">
-      {activePage === 'rooms' ? (
+      {activePage === 'rooms' && designVersion === 'option2' ? (
         <Option4RoomsPage
           key={`${designVersion}-rooms`}
           initialRoomId={accommodationRoomId}
           onNavigateHome={openHomePage}
-          onOpenMealPlans={designVersion === 'option2' ? openMealPlansPage : undefined}
-          onOpenFaq={designVersion === 'option2' ? openFaqPage : undefined}
+          onOpenOffers={openOffersPage}
+          onOpenMealPlans={openMealPlansPage}
+          onOpenFaq={openFaqPage}
           onNavigateContact={openContactPage}
-          useIhotelierBooking={designVersion === 'option2'}
+          useIhotelierBooking={true}
+        />
+      ) : activePage === 'offers' && designVersion === 'option2' ? (
+        <Option4OffersPage
+          key={`${designVersion}-offers`}
+          onNavigateHome={openHomePage}
+          onNavigateRooms={openRoomsPage}
+          onOpenMealPlans={openMealPlansPage}
+          onOpenFaq={openFaqPage}
+          onNavigateContact={openContactPage}
+          useIhotelierBooking={true}
         />
       ) : activePage === 'accommodation' ? (
         <Option4AccommodationPage
@@ -289,14 +352,17 @@ function AppContent() {
           key={`${designVersion}-meal-plans`}
           onNavigateHome={openHomePage}
           onNavigateAccommodation={openRoomsPage}
+          onOpenOffers={openOffersPage}
           onOpenFaq={openFaqPage}
           onNavigateContact={openContactPage}
+          isOption2={true}
         />
       ) : activePage === 'faq' && designVersion === 'option2' ? (
         <Option4FaqPage
           key={`${designVersion}-faq`}
           onNavigateHome={openHomePage}
           onNavigateAccommodation={openRoomsPage}
+          onOpenOffers={openOffersPage}
           onOpenMealPlans={openMealPlansPage}
           onNavigateContact={openContactPage}
         />
@@ -306,6 +372,7 @@ function AppContent() {
           campaignSlug={campaignSlug}
           onNavigateHome={openHomePage}
           onNavigateAccommodation={openRoomsPage}
+          onOpenOffers={openOffersPage}
           onOpenMealPlans={openMealPlansPage}
           onOpenFaq={openFaqPage}
           onNavigateContact={openContactPage}
@@ -314,7 +381,8 @@ function AppContent() {
         <Option4ContactPage
           key={`${designVersion}-contact`}
           onNavigateHome={openHomePage}
-          onNavigateAccommodation={openRoomsPage}
+          onNavigateAccommodation={designVersion === 'option2' ? openRoomsPage : openAccommodationPage}
+          onOpenOffers={designVersion === 'option2' ? openOffersPage : undefined}
           onOpenMealPlans={designVersion === 'option2' ? openMealPlansPage : undefined}
           onOpenFaq={designVersion === 'option2' ? openFaqPage : undefined}
           alwaysVisibleMenu={false}
@@ -323,7 +391,8 @@ function AppContent() {
       ) : (
         <Option4HomePage
           key={`${designVersion}-home`}
-          onOpenAccommodation={openRoomsPage}
+          onOpenAccommodation={designVersion === 'option2' ? openRoomsPage : openAccommodationPage}
+          onOpenOffers={designVersion === 'option2' ? openOffersPage : undefined}
           onOpenMealPlans={designVersion === 'option2' ? openMealPlansPage : undefined}
           onOpenFaq={designVersion === 'option2' ? openFaqPage : undefined}
           onOpenContact={openContactPage}
